@@ -1,119 +1,17 @@
-import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { Box, Button } from "@chakra-ui/react";
+import { Box } from "@chakra-ui/react";
 
-export const DashboardContainer = styled(Box)`
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  border-radius: 20px;
-  padding: 48px;
-  min-height: 100vh;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03);
-`;
-
-export const TabButtonStyle = css`
-  font-weight: 700;
-  padding: 12px 24px;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-size: 14px;
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  }
-`;
-
-
-export const TabsRail = styled(Box)`
-  display: flex;
-  gap: 10px;
-  padding: 8px;
-  background: #ffffff; /* white rail to contrast with page */
-  border-radius: 12px;
-  border: 1px solid rgba(11,15,20,0.04);
-  box-shadow: 0 2px 8px rgba(11,15,20,0.03);
-`;
-
-export const HR = styled(Box)`
-  height: 1px;
-  background: linear-gradient(90deg, rgba(11,15,20,0.04), rgba(11,15,20,0.02));
-  margin: 18px 0;
-  border-radius: 1px;
-`;
-export const CustomerCardStyle = styled(Box)`
-  padding: 22px;
-  border: none;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(18, 20, 25, 0.04);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  border-left: 6px solid #8b1538; /* Axis maroon */
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 36px rgba(11, 15, 20, 0.06);
-    border-left-color: #6b102a;
-  }
-`;
-
-export const ActionButtonStyle = styled(Button)`
-  margin-right: 8px;
-  font-weight: 600;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-
-  &.primary {
-    background: #8b1538;
-    color: #fff;
-    border: none;
-
-    &:hover {
-      background: #6b102a;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(107, 16, 42, 0.12);
-    }
-  }
-
-  &.outline {
-    background: transparent;
-    color: #8b1538;
-    border: 1px solid rgba(139,21,56,0.12);
-
-    &:hover {
-      background: rgba(139,21,56,0.04);
-      transform: translateY(-2px);
-    }
-  }
-`;
-
-export const StatusBadgeStyle = styled(Box)`
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 700;
-  display: inline-block;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-
-  &.approved {
-    background: linear-gradient(135deg, #2f9e44 0%, #2b8a3e 100%);
-    color: white;
-    box-shadow: 0 4px 12px rgba(47, 158, 68, 0.18);
-  }
-
-  &.pending {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    color: #222;
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
-  }
-
-  &.rejected {
-    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-    color: white;
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.12);
-  }
-`;
+export const DashboardContainer = styled(Box)`max-width:1200px;margin:0 auto;padding:32px 24px;`;
+export const HeaderSection = styled(Box)`margin-bottom:36px;h1{font-size:32px;font-weight:800;background:linear-gradient(135deg,#1e293b,#475569);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}p{color:#64748b;font-size:16px;margin-top:4px;}`;
+export const StatsRow = styled(Box)`display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;@media(max-width:768px){grid-template-columns:repeat(2,1fr)}@media(max-width:480px){grid-template-columns:1fr}`;
+export const StatCard = styled(Box)<{gradient?:string}>`background:${p=>p.gradient||"white"};border-radius:16px;padding:20px;color:${p=>p.gradient?"white":"#1e293b"};box-shadow:0 4px 20px rgba(0,0,0,0.06);transition:box-shadow 0.3s;cursor:pointer;.stat-number{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:4px}.stat-label{font-size:13px;font-weight:500;opacity:0.85}.stat-icon{float:right;opacity:0.3;font-size:32px}`;
+export const TabBar = styled(Box)`display:flex;gap:4px;background:white;padding:4px;border-radius:14px;margin-bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,0.04);border:1px solid #e2e8f0;overflow-x:auto`;
+export const TabItem = styled(Box)<{active:boolean;tabColor?:string}>`padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s,color 0.2s;white-space:nowrap;user-select:none;color:${p=>p.active?"white":"#64748b"};background:${p=>p.active?p.tabColor||"linear-gradient(135deg,#6366f1,#4f46e5)":"transparent"};&:hover{background:${p=>p.active?p.tabColor||"linear-gradient(135deg,#6366f1,#4f46e5)":"#f1f5f9"};color:${p=>p.active?"white":"#1e293b"}}`;
+export const CustomerGrid = styled(Box)`display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px;@media(max-width:640px){grid-template-columns:1fr}`;
+export const CustomerCardStyle = styled(Box)`background:white;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.05);transition:box-shadow 0.3s,border-color 0.3s;border:1px solid #e2e8f0;position:relative;overflow:hidden;&::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#6366f1,#818cf8,#a5b4fc);opacity:0;transition:opacity 0.3s}&:hover{box-shadow:0 20px 50px rgba(0,0,0,0.08);border-color:#c7d2fe;&::before{opacity:1}}.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.customer-name{font-size:17px;font-weight:700;color:#1e293b}.customer-email{font-size:13px;color:#64748b}.card-body .info-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;color:#64748b;strong{color:#475569}}.card-actions{display:flex;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid #f1f5f9;flex-wrap:wrap}`;
+export const StatusBadgeStyle = styled(Box)`padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;&.approved{background:linear-gradient(135deg,#10b981,#059669);color:white;box-shadow:0 2px 8px rgba(16,185,129,0.3)}&.pending{background:linear-gradient(135deg,#f59e0b,#d97706);color:white;box-shadow:0 2px 8px rgba(245,158,11,0.3)}&.rejected{background:linear-gradient(135deg,#ef4444,#dc2626);color:white;box-shadow:0 2px 8px rgba(239,68,68,0.3)}`;
+export const EmptyState = styled(Box)`text-align:center;padding:60px 20px;background:white;border-radius:16px;border:2px dashed #e2e8f0;.empty-icon{font-size:48px;margin-bottom:16px}h3{font-size:18px;font-weight:700;color:#475569;margin-bottom:4px}p{font-size:14px;color:#94a3b8}`;
+export const ChartSection = styled(Box)`display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px;@media(max-width:768px){grid-template-columns:1fr}`;
+export const ChartCard = styled(Box)`background:white;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;.chart-title{font-size:14px;font-weight:700;color:#1e293b;margin-bottom:16px;display:flex;align-items:center;gap:8px}.chart-body{display:flex;justify-content:center;align-items:center;min-height:180px}`;
+export const LegendRow = styled(Box)`display:flex;gap:20px;justify-content:center;margin-top:12px`;
+export const LegendItem = styled(Box)`display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#475569;.dot{width:10px;height:10px;border-radius:50%;display:inline-block}`;

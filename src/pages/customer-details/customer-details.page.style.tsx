@@ -1,31 +1,8 @@
 import styled from "@emotion/styled";
 import { Box } from "@chakra-ui/react";
 
-export const DetailsContainer = styled(Box)`
-  background: white;
-  border-radius: 12px;
-  padding: 32px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  max-width: 900px;
-  margin: 0 auto;
-`;
-
-export const DetailRowStyle = styled(Box)`
-  padding: 16px 0;
-  border-bottom: 1px solid #e2e8f0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  &:last-child {
-    border-bottom: none;
-  }
-`;
-
-export const ActionButtonContainerStyle = styled(Box)`
-  margin-top: 32px;
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-`;
+export const DetailsContainer = styled(Box)`max-width:900px;margin:32px auto;background:white;border-radius:20px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,0.06);border:1px solid #e2e8f0`;
+export const SectionTitle = styled(Box)`font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#6366f1;margin-bottom:16px;display:flex;align-items:center;gap:8px;&::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#e2e8f0,transparent)}`;
+export const InfoCard = styled(Box)`background:#f8fafc;padding:16px 20px;border-radius:12px;border:1px solid #f1f5f9;.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#94a3b8;margin-bottom:4px}.value{font-size:15px;font-weight:600;color:#1e293b}`;
+export const TimelineCard = styled(Box)`padding:16px;border-radius:12px;border:1px solid #f1f5f9;.timeline-title{font-size:12px;font-weight:600;color:#64748b;margin-bottom:4px}.timeline-date{font-size:14px;font-weight:700;color:#1e293b}.timeline-badge{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;color:white}&.pending{border-left:4px solid #f59e0b;background:linear-gradient(135deg,#fffbeb,#fef3c7)}&.approved{border-left:4px solid #10b981;background:linear-gradient(135deg,#ecfdf5,#d1fae5)}&.rejected{border-left:4px solid #ef4444;background:linear-gradient(135deg,#fef2f2,#fecaca)}&.info{border-left:4px solid #6366f1;background:linear-gradient(135deg,#eef2ff,#e0e7ff)}`;
+export const ActionButtonContainerStyle = styled(Box)`display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-top:8px`;

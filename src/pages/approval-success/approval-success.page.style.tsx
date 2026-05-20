@@ -1,37 +1,6 @@
 import styled from "@emotion/styled";
 import { Box } from "@chakra-ui/react";
 
-export const SuccessContainer = styled(Box)`
-  background: white;
-  border-radius: 12px;
-  padding: 48px 32px;
-  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.15);
-  max-width: 700px;
-  margin: 0 auto;
-  border-top: 4px solid #48bb78;
-`;
-
-export const SuccessIconStyle = styled(Box)`
-  text-align: center;
-  margin-bottom: 24px;
-  animation: scaleIn 0.8s ease-out;
-
-  @keyframes scaleIn {
-    from {
-      transform: scale(0);
-      opacity: 0;
-    }
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-`;
-
-export const SuccessMessageStyle = styled(Box)`
-  background: #f0fff4;
-  border-left: 4px solid #48bb78;
-  padding: 20px;
-  border-radius: 8px;
-  margin: 20px 0;
-`;
+export const SuccessContainer = styled(Box)`max-width:640px;margin:40px auto;background:white;border-radius:24px;padding:48px 36px;box-shadow:0 8px 32px rgba(16,185,129,0.12);border:1px solid #d1fae5;text-align:center`;
+export const SuccessIconWrap = styled(Box)`width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 8px 30px rgba(16,185,129,0.3);animation:successBounce 0.6s ease-out;@keyframes successBounce{0%{transform:scale(0)}50%{transform:scale(1.15)}100%{transform:scale(1)}}svg{color:white;width:40px;height:40px}`;
+export const DetailCard = styled(Box)`background:#f0fdf4;padding:16px 20px;border-radius:12px;border:1px solid #d1fae5;text-align:left;.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#6b7280;margin-bottom:4px}.value{font-size:14px;font-weight:600;color:#065f46}`;

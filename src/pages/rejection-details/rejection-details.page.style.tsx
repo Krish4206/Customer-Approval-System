@@ -1,38 +1,7 @@
 import styled from "@emotion/styled";
 import { Box } from "@chakra-ui/react";
 
-export const RejectionContainer = styled(Box)`
-  background: white;
-  border-radius: 12px;
-  padding: 48px 32px;
-  box-shadow: 0 4px 12px rgba(245, 101, 101, 0.15);
-  max-width: 700px;
-  margin: 0 auto;
-  border-top: 4px solid #f56565;
-`;
-
-export const RejectionIconStyle = styled(Box)`
-  text-align: center;
-  margin-bottom: 24px;
-  animation: scaleIn 0.8s ease-out;
-
-  @keyframes scaleIn {
-    from {
-      transform: scale(0);
-      opacity: 0;
-    }
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-`;
-
-export const RejectionMessageStyle = styled(Box)`
-  background: #fed7d7;
-  border: 2px solid #fc8181;
-  border-radius: 8px;
-  padding: 16px;
-  margin: 20px 0;
-  color: #742a2a;
-`;
+export const RejectionContainer = styled(Box)`max-width:640px;margin:40px auto;background:white;border-radius:24px;padding:48px 36px;box-shadow:0 8px 32px rgba(239,68,68,0.1);border:1px solid #fecaca;text-align:center`;
+export const RejectionIconWrap = styled(Box)`width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#ef4444,#dc2626);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 8px 30px rgba(239,68,68,0.3);animation:rejectBounce 0.6s ease-out;@keyframes rejectBounce{0%{transform:scale(0)}50%{transform:scale(1.15)}100%{transform:scale(1)}}svg{color:white;width:40px;height:40px}`;
+export const CountdownCard = styled(Box)`background:linear-gradient(135deg,#fef2f2,#fecaca);border:1.5px solid #fca5a5;border-radius:16px;padding:20px;text-align:center`;
+export const DetailCard = styled(Box)`background:#fef2f2;padding:16px 20px;border-radius:12px;border:1px solid #fecaca;text-align:left;.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#6b7280;margin-bottom:4px}.value{font-size:14px;font-weight:600;color:#991b1b}`;

@@ -1,7 +1,5 @@
 import {
   Box,
-  VStack,
-  HStack,
   Text,
   Button,
   Modal,
@@ -11,25 +9,34 @@ import {
   ModalBody,
   ModalFooter,
   ModalCloseButton,
-  Heading,
-  Flex,
 } from "@chakra-ui/react";
-import { ArrowRightIcon, CheckIcon, CloseIcon } from "@chakra-ui/icons";
+import { CheckIcon, CloseIcon, ViewIcon, EditIcon } from "@chakra-ui/icons";
 import { useNavigate } from "react-router-dom";
 import { useDashboardController } from "./dashboard.page.controller";
 import {
   DashboardContainer,
+  HeaderSection,
+  StatsRow,
+  StatCard,
+  TabBar,
+  TabItem,
+  CustomerGrid,
   CustomerCardStyle,
   StatusBadgeStyle,
+  EmptyState,
+  ChartSection,
+  ChartCard,
+  LegendRow,
+  LegendItem,
 } from "./dashboard.page.style";
 import { Customer } from "../../types";
+import { DonutChart, BarChart } from "../../components/StatusChart";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
   const {
     activeTab,
     setActiveTab,
-    customers,
     filteredCustomers,
     approvalModal,
     setApprovalModal,
@@ -40,195 +47,196 @@ const DashboardPage = () => {
     handleRejectClick,
     handleRejectConfirm,
     tabs,
-    rejectionCounts,
+    tabCounts,
+    maxBarValue,
   } = useDashboardController();
-
-  
 
   const CustomerCard = ({ customer }: { customer: Customer }) => (
     <CustomerCardStyle>
-      <Flex justifyContent="space-between" alignItems="center" mb={2}>
+      <div className="card-header">
         <Box>
-          <Heading size="sm" mb={1}>
-            {customer.name}
-          </Heading>
-          <Text fontSize="sm" color="gray.600">
-            {customer.email}
-          </Text>
-          <Text fontSize="sm" color="gray.600">
-            {customer.phone}
-          </Text>
+          <div className="customer-name">{customer.name}</div>
+          <div className="customer-email">{customer.email}</div>
         </Box>
         <StatusBadgeStyle className={customer.status}>
-          {customer.status.toUpperCase()}
+          {customer.status === "pending" ? "⏳ Pending" : customer.status === "approved" ? "✓ Approved" : "✗ Rejected"}
         </StatusBadgeStyle>
-      </Flex>
+      </div>
 
-      <Text fontSize="sm" mb={2} color="gray.600">
-        <strong>Address:</strong> {customer.address}, {customer.city}
-      </Text>
+      <div className="card-body">
+        <div className="info-row">
+          <span>📞</span>
+          <span>{customer.phone}</span>
+        </div>
+        <div className="info-row">
+          <span>📍</span>
+          <span><strong>Address:</strong> {customer.address}, {customer.city}</span>
+        </div>
+        <div className="info-row">
+          <span>📅</span>
+          <span><strong>Applied:</strong> {new Date(customer.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+        </div>
+      </div>
 
-      {/* Action buttons only for pending customers */}
-      {customer.status === "pending" && (
-        <HStack spacing={2} mt={4}>
-          <Button
-            size="sm"
-            colorScheme="green"
-            onClick={() => handleApproveClick(customer.id)}
-            leftIcon={<CheckIcon />}
-          >
-            Approve
-          </Button>
-          <Button
-            size="sm"
-            colorScheme="red"
-            onClick={() => handleRejectClick(customer.id)}
-            leftIcon={<CloseIcon />}
-          >
-            Reject
-            {rejectionCounts[customer.id] &&
-              ` (${rejectionCounts[customer.id]})`}
-          </Button>
-          <Button
-            size="sm"
-            colorScheme="blue"
-            variant="outline"
-            ml="auto"
-            rightIcon={<ArrowRightIcon />}
-            onClick={() =>
-              navigate("/customer-details", {
-                state: { customerId: customer.id },
-              })
-            }
-          >
-            View Details
-          </Button>
-        </HStack>
-      )}
-
-      {/* View Details button for all non-pending customers */}
-      {customer.status !== "pending" && (
-        <HStack spacing={2} mt={4}>
-          <Button
-            size="sm"
-            colorScheme="blue"
-            variant="outline"
-            ml="auto"
-            rightIcon={<ArrowRightIcon />}
-            onClick={() =>
-              navigate("/customer-details", {
-                state: { customerId: customer.id },
-              })
-            }
-          >
-            View Details
-          </Button>
-        </HStack>
-      )}
+      <div className="card-actions">
+        <Button
+          size="sm"
+          variant="secondary"
+          leftIcon={<ViewIcon />}
+          onClick={() =>
+            navigate("/customer-details", {
+              state: { customerId: customer.id },
+            })
+          }
+        >
+          View
+        </Button>
+        
+        {customer.status === "pending" && (
+          <>
+            <Button
+              size="sm"
+              bg="linear-gradient(135deg, #10b981, #059669)"
+              color="white"
+              _hover={{
+                bg: "linear-gradient(135deg, #059669, #047857)",
+                boxShadow: "0 4px 12px rgba(16,185,129,0.4)",
+              }}
+              leftIcon={<CheckIcon />}
+              onClick={() => handleApproveClick(customer.id)}
+            >
+              Approve
+            </Button>
+            <Button
+              size="sm"
+              bg="linear-gradient(135deg, #ef4444, #dc2626)"
+              color="white"
+              _hover={{
+                bg: "linear-gradient(135deg, #dc2626, #b91c1c)",
+                boxShadow: "0 4px 12px rgba(239,68,68,0.4)",
+              }}
+              leftIcon={<CloseIcon />}
+              onClick={() => handleRejectClick(customer.id)}
+            >
+              Reject
+            </Button>
+          </>
+        )}
+      </div>
     </CustomerCardStyle>
   );
 
+  const getTabColor = (value: string) => {
+    switch (value) {
+      case "pending": return "linear-gradient(135deg, #f59e0b, #d97706)";
+      case "approved": return "linear-gradient(135deg, #10b981, #059669)";
+      case "rejected": return "linear-gradient(135deg, #ef4444, #dc2626)";
+      default: return "linear-gradient(135deg, #6366f1, #4f46e5)";
+    }
+  };
+
   return (
     <DashboardContainer>
-      <VStack align="stretch" spacing={6}>
-        {/* Header */}
-        <Box>
-          <Heading mb={2}>Customer Approval System</Heading>
-          <Text color="gray.600">
-            Manage and review customer applications
-          </Text>
-        </Box>
+      <HeaderSection>
+        <h1>Customer Approval Dashboard</h1>
+        <p>Manage and review customer applications</p>
+      </HeaderSection>
 
-        {/* Tab Navigation */}
-        <HStack spacing={4} borderBottom="2px solid #e2e8f0" pb={4}>
-          {tabs.map((tab) => {
-            let count = 0;
-            if (tab.value === "pending") {
-              count = customers.filter((c) => c.status === "pending").length;
-            } else if (tab.value === "approved") {
-              count = customers.filter((c) => c.status === "approved").length;
-            } else if (tab.value === "rejected") {
-              count = customers.filter((c) => c.status === "rejected").length;
-            } else {
-              count = customers.length;
-            }
+      {/* Stats Cards */}
+      <StatsRow>
+        <StatCard gradient="linear-gradient(135deg, #6366f1, #4f46e5)">
+          <span className="stat-icon">📊</span>
+          <div className="stat-number">{tabCounts.all}</div>
+          <div className="stat-label">Total Customers</div>
+        </StatCard>
+        <StatCard gradient="linear-gradient(135deg, #f59e0b, #d97706)">
+          <span className="stat-icon">⏳</span>
+          <div className="stat-number">{tabCounts.pending}</div>
+          <div className="stat-label">Pending Review</div>
+        </StatCard>
+        <StatCard gradient="linear-gradient(135deg, #10b981, #059669)">
+          <span className="stat-icon">✓</span>
+          <div className="stat-number">{tabCounts.approved}</div>
+          <div className="stat-label">Approved</div>
+        </StatCard>
+        <StatCard gradient="linear-gradient(135deg, #ef4444, #dc2626)">
+          <span className="stat-icon">✗</span>
+          <div className="stat-number">{tabCounts.rejected}</div>
+          <div className="stat-label">Rejected</div>
+        </StatCard>
+      </StatsRow>
 
-            return (
-              <Button
-                key={tab.value}
-                variant={activeTab === tab.value ? "solid" : "ghost"}
-                colorScheme={
-                  activeTab === tab.value
-                    ? tab.value === "pending"
-                      ? "orange"
-                      : tab.value === "approved"
-                      ? "green"
-                      : tab.value === "rejected"
-                      ? "red"
-                      : "blue"
-                    : "gray"
-                }
-                onClick={() => setActiveTab(tab.value)}
-                position="relative"
-              >
-                {tab.label}
-                {count > 0 && (
-                  <Box
-                    position="absolute"
-                    top="-8px"
-                    right="-8px"
-                    bg={
-                      tab.value === "pending"
-                        ? "orange.500"
-                        : tab.value === "approved"
-                        ? "green.500"
-                        : tab.value === "rejected"
-                        ? "red.500"
-                        : "blue.500"
-                    }
-                    color="white"
-                    borderRadius="full"
-                    width="24px"
-                    height="24px"
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="center"
-                    fontSize="xs"
-                    fontWeight="bold"
-                  >
-                    {count}
-                  </Box>
-                )}
-              </Button>
-            );
-          })}
-        </HStack>
+      {/* Graphical Charts Section */}
+      <ChartSection>
+        {/* Donut Chart */}
+        <ChartCard>
+          <div className="chart-title">📈 Status Distribution</div>
+          <div className="chart-body">
+            <DonutChart
+              pending={tabCounts.pending}
+              approved={tabCounts.approved}
+              rejected={tabCounts.rejected}
+              total={tabCounts.all}
+            />
+          </div>
+          <LegendRow>
+            <LegendItem>
+              <span className="dot" style={{ background: "#f59e0b" }} />
+              Pending ({tabCounts.pending})
+            </LegendItem>
+            <LegendItem>
+              <span className="dot" style={{ background: "#10b981" }} />
+              Approved ({tabCounts.approved})
+            </LegendItem>
+            <LegendItem>
+              <span className="dot" style={{ background: "#ef4444" }} />
+              Rejected ({tabCounts.rejected})
+            </LegendItem>
+          </LegendRow>
+        </ChartCard>
 
-        {/* Customers List */}
-        <VStack align="stretch" spacing={3}>
-          {filteredCustomers.length > 0 ? (
-            filteredCustomers.map((customer) => (
-              <CustomerCard key={customer.id} customer={customer} />
-            ))
-          ) : (
-            <Box
-              textAlign="center"
-              py={16}
-              px={8}
-              bg="rgba(255, 255, 255, 0.95)"
-              borderRadius="16px"
-              boxShadow="0 8px 24px rgba(0, 0, 0, 0.1)"
-            >
-              <Text fontSize="lg" fontWeight={600} color="gray.600" mb={2}>
-                📭 No Customers Found
-              </Text>
-              <Text fontSize="md" color="gray.500">
-                There are no customers in this category yet.
-              </Text>
-            </Box>
-          )}
-        </VStack>
-      </VStack>
+        {/* Bar Chart */}
+        <ChartCard>
+          <div className="chart-title">📊 Status Comparison</div>
+          <div className="chart-body">
+            <BarChart
+              pending={tabCounts.pending}
+              approved={tabCounts.approved}
+              rejected={tabCounts.rejected}
+              maxValue={maxBarValue}
+            />
+          </div>
+        </ChartCard>
+      </ChartSection>
+
+      {/* Tab Navigation */}
+      <TabBar>
+        {tabs.map((tab) => (
+          <TabItem
+            key={tab.value}
+            active={activeTab === tab.value}
+            tabColor={getTabColor(tab.value)}
+            onClick={() => setActiveTab(tab.value)}
+          >
+            {tab.label} {tabCounts[tab.value] > 0 && `(${tabCounts[tab.value]})`}
+          </TabItem>
+        ))}
+      </TabBar>
+
+      {/* Customers Grid */}
+      {filteredCustomers.length > 0 ? (
+        <CustomerGrid>
+          {filteredCustomers.map((customer) => (
+            <CustomerCard key={customer.id} customer={customer} />
+          ))}
+        </CustomerGrid>
+      ) : (
+        <EmptyState>
+          <div className="empty-icon">📭</div>
+          <h3>No Customers Found</h3>
+          <p>There are no customers in this category yet.</p>
+        </EmptyState>
+      )}
 
       {/* Approval Modal */}
       <Modal
@@ -236,37 +244,39 @@ const DashboardPage = () => {
         onClose={() => setApprovalModal({ isOpen: false, customerId: null })}
         isCentered
       >
-        <ModalOverlay />
+        <ModalOverlay backdropFilter="blur(8px)" />
         <ModalContent>
-          <ModalHeader>Confirm Approval</ModalHeader>
+          <ModalHeader>✓ Confirm Approval</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <Text>
-              Please make sure provided user is verified successfully before
-              approving.
-            </Text>
+            <Box bg="green.50" p={4} borderRadius="10px" borderLeft="4px solid #10b981">
+              <Text color="green.800" fontWeight={500}>
+                Please make sure the customer's documents are verified successfully before approving.
+              </Text>
+            </Box>
           </ModalBody>
-          <ModalFooter>
-            <HStack spacing={3}>
-              <Button
-                variant="ghost"
-                onClick={() =>
-                  setApprovalModal({ isOpen: false, customerId: null })
+          <ModalFooter gap={3}>
+            <Button
+              variant="ghost"
+              onClick={() => setApprovalModal({ isOpen: false, customerId: null })}
+            >
+              Cancel
+            </Button>
+            <Button
+              bg="linear-gradient(135deg, #10b981, #059669)"
+              color="white"
+              _hover={{
+                bg: "linear-gradient(135deg, #059669, #047857)",
+                boxShadow: "0 4px 12px rgba(16,185,129,0.4)",
+              }}
+              onClick={() => {
+                if (approvalModal.customerId) {
+                  handleApproveConfirm(approvalModal.customerId);
                 }
-              >
-                No
-              </Button>
-              <Button
-                colorScheme="green"
-                onClick={() => {
-                  if (approvalModal.customerId) {
-                    handleApproveConfirm(approvalModal.customerId);
-                  }
-                }}
-              >
-                Yes, Approve
-              </Button>
-            </HStack>
+              }}
+            >
+              Yes, Approve
+            </Button>
           </ModalFooter>
         </ModalContent>
       </Modal>
@@ -277,38 +287,48 @@ const DashboardPage = () => {
         onClose={() => setRejectionModal({ isOpen: false, customerId: null })}
         isCentered
       >
-        <ModalOverlay />
+        <ModalOverlay backdropFilter="blur(8px)" />
         <ModalContent>
-          <ModalHeader>Rejection Options</ModalHeader>
+          <ModalHeader>✗ Rejection Options</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <Text mb={4}>Choose an action for this customer:</Text>
+            <Box bg="orange.50" p={4} borderRadius="10px" borderLeft="4px solid #f59e0b">
+              <Text color="orange.800" fontWeight={500} mb={2}>
+                Choose an action for this customer:
+              </Text>
+              <Text fontSize="sm" color="orange.700">
+                You can edit their details before rejecting, or reject directly.
+              </Text>
+            </Box>
           </ModalBody>
-          <ModalFooter>
-            <HStack spacing={3}>
-              <Button
-                colorScheme="orange"
-                variant="outline"
-                onClick={() => {
-                  setRejectionModal({ isOpen: false, customerId: null });
-                  navigate("/edit-customer", {
-                    state: { customerId: rejectionModal.customerId },
-                  });
-                }}
-              >
-                Edit
-              </Button>
-              <Button
-                colorScheme="red"
-                onClick={() => {
-                  if (rejectionModal.customerId) {
-                    handleRejectConfirm(rejectionModal.customerId);
-                  }
-                }}
-              >
-                Reject
-              </Button>
-            </HStack>
+          <ModalFooter gap={3}>
+            <Button
+              variant="secondary"
+              leftIcon={<EditIcon />}
+              onClick={() => {
+                setRejectionModal({ isOpen: false, customerId: null });
+                navigate("/edit-customer", {
+                  state: { customerId: rejectionModal.customerId },
+                });
+              }}
+            >
+              Edit & Resubmit
+            </Button>
+            <Button
+              bg="linear-gradient(135deg, #ef4444, #dc2626)"
+              color="white"
+              _hover={{
+                bg: "linear-gradient(135deg, #dc2626, #b91c1c)",
+                boxShadow: "0 4px 12px rgba(239,68,68,0.4)",
+              }}
+              onClick={() => {
+                if (rejectionModal.customerId) {
+                  handleRejectConfirm(rejectionModal.customerId);
+                }
+              }}
+            >
+              Reject
+            </Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

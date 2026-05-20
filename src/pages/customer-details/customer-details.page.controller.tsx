@@ -1,24 +1,25 @@
 import { useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { useCustomerContext } from "../../context/CustomerContext";
 import { Customer } from "../../types";
-import { useState, useEffect } from "react";
+import { CustomerDetailsRouteState } from "../../types/route-state.types";
 
 export const useCustomerDetailsController = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { getCustomerById, approveCustomer, rejectCustomer } =
-    useCustomerContext();
+  const { getCustomerById, approveCustomer, rejectCustomer } = useCustomerContext();
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [loading, setLoading] = useState(true);
   const [approvalModal, setApprovalModal] = useState(false);
   const [rejectionModal, setRejectionModal] = useState(false);
 
-  const customerId = (location.state as any)?.customerId;
+  const routeState = location.state as CustomerDetailsRouteState | null;
+  const customerId = routeState?.customerId;
 
   useEffect(() => {
     if (customerId) {
-      const foundCustomer = getCustomerById(customerId);
-      setCustomer(foundCustomer || null);
+      const found = getCustomerById(customerId);
+      setCustomer(found || null);
     }
     setLoading(false);
   }, [customerId, getCustomerById]);
@@ -27,18 +28,13 @@ export const useCustomerDetailsController = () => {
     if (customer) {
       approveCustomer(customer.id);
       setApprovalModal(false);
-      // Navigate to success page after 1 second
-      setTimeout(() => {
-        navigate("/approval-success", { state: { customerId: customer.id } });
-      }, 500);
+      navigate("/approval-success", { state: { customerId: customer.id } });
     }
   };
-
   const handleRejectWithEdit = () => {
     setRejectionModal(false);
     navigate("/edit-customer", { state: { customerId: customer?.id } });
   };
-
   const handleRejectConfirm = () => {
     if (customer) {
       rejectCustomer(customer.id);
@@ -46,21 +42,7 @@ export const useCustomerDetailsController = () => {
       navigate("/rejection-details", { state: { customerId: customer.id } });
     }
   };
+  const handleBackToDashboard = () => navigate("/");
 
-  const handleBackToDashboard = () => {
-    navigate("/");
-  };
-
-  return {
-    customer,
-    loading,
-    approvalModal,
-    setApprovalModal,
-    rejectionModal,
-    setRejectionModal,
-    handleApprove,
-    handleRejectWithEdit,
-    handleRejectConfirm,
-    handleBackToDashboard,
-  };
+  return { customer, loading, approvalModal, setApprovalModal, rejectionModal, setRejectionModal, handleApprove, handleRejectWithEdit, handleRejectConfirm, handleBackToDashboard };
 };

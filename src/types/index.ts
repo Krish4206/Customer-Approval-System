@@ -1,4 +1,3 @@
-// Customer types and interfaces
 export interface Customer {
   id: string;
   name: string;
@@ -22,3 +21,6 @@ export interface CustomerContextType {
   deleteRejectedCustomers: () => void;
   getCustomerById: (id: string) => Customer | undefined;
 }
+
+export type CustomerStatus = Customer["status"];
+export * from "./route-state.types";

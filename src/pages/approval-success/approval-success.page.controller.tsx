@@ -2,28 +2,21 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useCustomerContext } from "../../context/CustomerContext";
 import { Customer } from "../../types";
+import { ApprovalSuccessRouteState } from "../../types/route-state.types";
 
 export const useApprovalSuccessController = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { getCustomerById } = useCustomerContext();
   const [customer, setCustomer] = useState<Customer | null>(null);
-
-  const customerId = (location.state as any)?.customerId;
+  const routeState = location.state as ApprovalSuccessRouteState | null;
+  const customerId = routeState?.customerId;
 
   useEffect(() => {
-    if (customerId) {
-      const foundCustomer = getCustomerById(customerId);
-      setCustomer(foundCustomer || null);
-    }
+    if (customerId) setCustomer(getCustomerById(customerId) || null);
   }, [customerId, getCustomerById]);
 
-  const handleBackToDashboard = () => {
-    navigate("/", { state: { tab: "approved" } });
-  };
+  const handleBackToDashboard = () => navigate("/");
 
-  return {
-    customer,
-    handleBackToDashboard,
-  };
+  return { customer, handleBackToDashboard };
 };

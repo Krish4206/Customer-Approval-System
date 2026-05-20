@@ -2,33 +2,21 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useCustomerContext } from "../../context/CustomerContext";
 import { Customer } from "../../types";
+import { RejectionDetailsRouteState } from "../../types/route-state.types";
 
 export const useRejectionDetailsController = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { getCustomerById } = useCustomerContext();
   const [customer, setCustomer] = useState<Customer | null>(null);
-
-  const customerId = (location.state as any)?.customerId;
+  const routeState = location.state as RejectionDetailsRouteState | null;
+  const customerId = routeState?.customerId;
 
   useEffect(() => {
-    if (customerId) {
-      const foundCustomer = getCustomerById(customerId);
-      setCustomer(foundCustomer || null);
-    }
+    if (customerId) setCustomer(getCustomerById(customerId) || null);
   }, [customerId, getCustomerById]);
 
-  const handleBackToDashboard = () => {
-    navigate("/", { state: { tab: "rejected" } });
-  };
+  const handleBackToDashboard = () => navigate("/");
 
-  const handleViewAllRejected = () => {
-    navigate("/", { state: { tab: "rejected" } });
-  };
-
-  return {
-    customer,
-    handleBackToDashboard,
-    handleViewAllRejected,
-  };
+  return { customer, handleBackToDashboard };
 };
